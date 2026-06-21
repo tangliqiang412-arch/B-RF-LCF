@@ -1,5 +1,7 @@
 # B-RF-LCF
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20785573.svg)](https://doi.org/10.5281/zenodo.20785573)
+
 Balanced RF-anchored L-Conformer Fusion (B-RF-LCF) is a species distribution
 model that combines a Random Forest anchor with an L-Conformer complementary
 branch through fixed equal-weight probability fusion. The repository contains
@@ -119,6 +121,6 @@ versions are recorded in `requirements-lock.txt`.
 
 ## Citation
 
-Please cite the archived software release described in `CITATION.cff`. The
-version-specific Zenodo DOI will be added to this file and README after the
-`v1.0.0` release is archived.
+Please cite the archived `v1.0.0` software release using
+[https://doi.org/10.5281/zenodo.20785573](https://doi.org/10.5281/zenodo.20785573).
+Complete citation metadata are provided in `CITATION.cff`.

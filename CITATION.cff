@@ -4,7 +4,9 @@ title: "B-RF-LCF: Balanced RF-anchored L-Conformer Fusion for species distributi
 type: software
 version: 1.0.0
 date-released: 2026-06-21
+doi: 10.5281/zenodo.20785573
 repository-code: "https://github.com/tangliqiang412-arch/B-RF-LCF"
+url: "https://doi.org/10.5281/zenodo.20785573"
 authors:
   - family-names: Zhang
     given-names: Zhongrong
