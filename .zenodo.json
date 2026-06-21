@@ -1,0 +1,22 @@
+{
+  "title": "B-RF-LCF: Balanced RF-anchored L-Conformer Fusion for species distribution modeling",
+  "upload_type": "software",
+  "description": "Reproducible implementation and processed benchmark data for B-RF-LCF, including spatial cross-validation, baseline comparison, component ablation, protocol sensitivity, statistical reporting, and model interpretation workflows.",
+  "creators": [
+    {"name": "Zhang, Zhongrong", "affiliation": "Lanzhou Jiaotong University"},
+    {"name": "Tang, Liqiang", "affiliation": "Lanzhou Jiaotong University"},
+    {"name": "Guo, Yanlong", "affiliation": "Institute of Tibetan Plateau Research, Chinese Academy of Sciences"},
+    {"name": "Jin, Mingmiao", "affiliation": "Lanzhou Jiaotong University"},
+    {"name": "Yang, Yichuan", "affiliation": "Beihang University"},
+    {"name": "Shi, Zhenxia", "affiliation": "Lanzhou Jiaotong University"}
+  ],
+  "keywords": [
+    "species distribution modeling",
+    "spatial cross-validation",
+    "random forest",
+    "Conformer",
+    "late fusion",
+    "New Zealand"
+  ],
+  "access_right": "open"
+}

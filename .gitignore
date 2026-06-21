@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+B-RF-LCF-Submission/
+output*/
+results/reproduced/
+*.log
+*.tif
+*.tiff
+.ipynb_checkpoints/

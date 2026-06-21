@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived release."
+title: "B-RF-LCF: Balanced RF-anchored L-Conformer Fusion for species distribution modeling"
+type: software
+version: 1.0.0
+date-released: 2026-06-21
+repository-code: "https://github.com/tangliqiang412-arch/B-RF-LCF"
+authors:
+  - family-names: Zhang
+    given-names: Zhongrong
+    email: zhangzhr@lzjtu.edu.cn
+    affiliation: Lanzhou Jiaotong University
+  - family-names: Tang
+    given-names: Liqiang
+    email: aries_tlq@126.com
+    affiliation: Lanzhou Jiaotong University
+  - family-names: Guo
+    given-names: Yanlong
+    email: guoyl@itpcas.ac.cn
+    affiliation: Institute of Tibetan Plateau Research, Chinese Academy of Sciences
+  - family-names: Jin
+    given-names: Mingmiao
+    affiliation: Lanzhou Jiaotong University
+  - family-names: Yang
+    given-names: Yichuan
+    email: ycyang@buaa.edu.cn
+    affiliation: Beihang University
+  - family-names: Shi
+    given-names: Zhenxia
+    email: shizhx08@mail.lzjtu.cn
+    affiliation: Lanzhou Jiaotong University
