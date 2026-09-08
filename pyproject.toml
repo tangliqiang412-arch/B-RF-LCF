@@ -4,15 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brflcf"
-version = "1.0.0"
+version = "1.1.0"
 description = "Balanced RF-anchored L-Conformer Fusion for spatial species distribution modeling"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.10"
 authors = [
   {name = "Zhongrong Zhang", email = "zhangzhr@lzjtu.edu.cn"},
   {name = "Liqiang Tang", email = "aries_tlq@126.com"},
   {name = "Yanlong Guo", email = "guoyl@itpcas.ac.cn"},
-  {name = "Mingmiao Jin"},
+  {name = "Mingmiao Jin", email = "13846930102@163.com"},
   {name = "Yichuan Yang", email = "ycyang@buaa.edu.cn"},
   {name = "Zhenxia Shi", email = "shizhx08@mail.lzjtu.cn"},
 ]
@@ -22,11 +23,17 @@ dependencies = [
   "pyarrow>=14",
   "rasterio>=1.3",
   "pyproj>=3.6",
+  "shapely>=2.0",
   "scipy>=1.11",
   "scikit-learn>=1.3",
   "statsmodels>=0.14",
   "optuna>=3.5",
   "torch>=2.1",
+]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 
 [project.optional-dependencies]

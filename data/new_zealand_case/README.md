@@ -1,7 +1,8 @@
-# New Zealand benchmark table
+# New Zealand benchmark input
 
-`environmental_samples.parquet` is the processed modeling table used by the
-B-RF-LCF experiments. It contains 13,021 rows and the following fields:
+The processed modeling table is expected locally at
+`environmental_samples.parquet`, but it is not redistributed in this public
+repository. It contains 13,021 rows and the following fields:
 
 - `species_name`: `nz01`-`nz52` occurrence identifiers or `pseudo1` background.
 - `label`: 1 for occurrence and 0 for background.
@@ -14,12 +15,14 @@ benchmark described by Elith et al. (2006), *Ecography*, 29, 129-151. The
 environmental covariates derive from WorldClim 2 as described by Fick and
 Hijmans (2017), *International Journal of Climatology*, 37, 4302-4315.
 
-The table is a derived research artifact rather than a replacement for the
-source datasets. Users must cite the original data publications and follow
-their applicable terms. The bundled identifiers are retained from the benchmark
-and no taxonomic labels are inferred by the code.
+Users should obtain the source occurrence data and WorldClim 2.1 covariates
+from their authoritative providers, follow the applicable terms, and reproduce
+the extraction at the documented coordinates. The archived v1.1.0 research
+objects, processing lineage, configurations, and checksums are available at
+https://doi.org/10.5281/zenodo.22078796. The identifiers `nz01`-`nz52` are
+retained from the benchmark and no taxonomic labels are inferred by the code.
 
-Processing represented in the table includes coordinate transformation,
-invalid-cell removal, 1-km occurrence thinning, generation of the shared
-background pool, and raster-value extraction. Model-specific background
-sampling and spatial fold assignment occur at run time.
+The expected preprocessing includes coordinate transformation, invalid-cell
+removal, 1-km occurrence thinning, generation of the shared background pool,
+and raster-value extraction. Model-specific background sampling and spatial
+fold assignment occur at run time.

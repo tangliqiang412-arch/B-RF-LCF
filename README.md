@@ -1,11 +1,11 @@
 # B-RF-LCF
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20785573.svg)](https://doi.org/10.5281/zenodo.20785573)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20785572.svg)](https://doi.org/10.5281/zenodo.20785572)
 
 Balanced RF-anchored L-Conformer Fusion (B-RF-LCF) is a species distribution
 model that combines a Random Forest anchor with an L-Conformer complementary
 branch through fixed equal-weight probability fusion. The repository contains
-the implementation, processed New Zealand benchmark table, spatial validation
+the implementation, source-data preparation guidance, spatial validation
 workflow, component ablation, baseline comparisons, robustness analyses, and
 interpretability utilities used for the associated manuscript.
 
@@ -22,7 +22,7 @@ interpretability utilities used for the associated manuscript.
 ## Repository layout
 
 ```text
-data/new_zealand_case/  Processed benchmark feature table and provenance notes
+data/new_zealand_case/  Source-data provenance and expected local table schema
 scripts/                Reproduction entry points
 src/brflcf/             Model and experiment implementation
 tests/                  Unit and workflow tests
@@ -107,12 +107,22 @@ python .\scripts\run_spatial_model_comparison.py `
 
 ## Data and reproducibility
 
-The bundled Parquet file contains the processed 52-species New Zealand
-benchmark used by the scripts. It combines occurrence records from the NCEAS
-SDM benchmark described by Elith et al. (2006), generated background points,
-projected and geographic coordinates, and extracted WorldClim 2 Bio1-Bio19
-values. See [`data/new_zealand_case/README.md`](data/new_zealand_case/README.md)
-for provenance and limitations.
+The public Zenodo archive does not redistribute WorldClim raster cells or the
+local processed table containing extracted Bio1--Bio19 values. WorldClim's
+current terms allow academic use and publication of research maps but require
+permission for redistribution. The archive instead provides source citations,
+the spatial-fold table, processing scripts, configuration, model outputs, and
+checksums. Users should obtain WorldClim 2.1 from its authoritative website and
+re-extract Bio1--Bio19 values at the archived coordinates. See
+[`data/new_zealand_case/README.md`](data/new_zealand_case/README.md) for field
+definitions and provenance.
+
+The portable configuration files use repository-relative input paths. After
+obtaining the cited source data under their original terms, place the generated
+Bio1--Bio19 table at `data/new_zealand_case/environmental_samples.parquet` and
+the Elith-13 source files at `data/external_elith13/`. The expected external
+file names are `NZtrain_po.csv`, `NZtrain_bg.csv`, `NZtest_env.csv`, and
+`NZtest_pa.csv`.
 
 All output directories are ignored by Git. Random seeds and evaluation rules
 are explicit in the scripts. Exact results can still vary slightly across
@@ -121,6 +131,14 @@ versions are recorded in `requirements-lock.txt`.
 
 ## Citation
 
-Please cite the archived `v1.0.0` software release using
-[https://doi.org/10.5281/zenodo.20785573](https://doi.org/10.5281/zenodo.20785573).
+Please cite the archived `v1.1.0` software release using
+[https://doi.org/10.5281/zenodo.22078796](https://doi.org/10.5281/zenodo.22078796).
 Complete citation metadata are provided in `CITATION.cff`.
+
+## License
+
+The author-owned software is released under the MIT License; see `LICENSE`.
+Benchmark data, observed labels, coordinates, land-cover information, and
+derived research objects retain the file-level source terms and attribution
+described in the Zenodo archive's `LICENSES.md`. The MIT License does not apply
+to third-party data.

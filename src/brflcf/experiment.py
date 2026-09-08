@@ -47,8 +47,10 @@ from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression, LogisticRegressionCV
 from sklearn.metrics import (
     average_precision_score,
+    brier_score_loss,
     confusion_matrix,
     f1_score,
+    log_loss,
     roc_auc_score,
     roc_curve,
 )
@@ -321,6 +323,7 @@ class FeatureTokenConformer(nn.Module):
         nhead: int,
         num_layers: int,
         dropout: float,
+        total_features: int = len(BIO_COLS),
     ) -> None:
         super().__init__()
         selected = torch.as_tensor(list(selected_features), dtype=torch.long)
@@ -328,7 +331,7 @@ class FeatureTokenConformer(nn.Module):
             raise ValueError("No selected features")
         self.register_buffer("selected_features", selected)
         self.value_projection = nn.Linear(1, embed_dim)
-        self.feature_embedding = nn.Embedding(len(BIO_COLS), embed_dim)
+        self.feature_embedding = nn.Embedding(int(total_features), embed_dim)
         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
         self.local_conv = nn.Sequential(
             nn.Conv1d(embed_dim, embed_dim, kernel_size=3, padding=1),
@@ -392,15 +395,19 @@ def fit_tl(
     seed: int,
 ):
     seed_everything(seed)
+    preprocessing_started = time.perf_counter()
     scaler = StandardScaler().fit(X_train)
     X_scaled = scaler.transform(X_train).astype(np.float32)
     selected = select_features(X_scaled, y_train, seed)
+    preprocessing_seconds = time.perf_counter() - preprocessing_started
+    neural_started = time.perf_counter()
     model = FeatureTokenConformer(
         selected_features=selected,
         embed_dim=int(params["embed_dim"]),
         nhead=int(params["nhead"]),
         num_layers=int(params["num_layers"]),
         dropout=float(params["dropout"]),
+        total_features=X_train.shape[1],
     ).to(device)
     positive_alpha = float(np.mean(y_train == 0))
     criterion = BinaryFocalLoss(positive_alpha, float(params["gamma"]))
@@ -428,6 +435,8 @@ def fit_tl(
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
         scheduler.step()
+    l_conformer_seconds = time.perf_counter() - neural_started
+    rf_started = time.perf_counter()
     tree_model = RandomForestClassifier(
         n_estimators=500,
         max_features="sqrt",
@@ -436,6 +445,7 @@ def fit_tl(
         random_state=seed,
     )
     tree_model.fit(X_scaled, y_train)
+    rf_seconds = time.perf_counter() - rf_started
     return {
         "model": model,
         "tree_model": tree_model,
@@ -443,6 +453,11 @@ def fit_tl(
         "device": device,
         "selected": selected,
         "fusion_weight": float(params.get("fusion_weight", 0.5)),
+        "runtime_seconds": {
+            "preprocessing": float(preprocessing_seconds),
+            "l_conformer": float(l_conformer_seconds),
+            "rf": float(rf_seconds),
+        },
     }
 
 
@@ -763,6 +778,8 @@ class FoldMetrics:
     COR: float
     Accuracy: float
     PR_AUC: float
+    Brier_Score: float
+    Log_Loss: float
     TSS: float
     F1: float
     Sensitivity: float
@@ -804,6 +821,8 @@ def evaluate_test_fold(
         COR=correlation,
         Accuracy=float(np.mean(predictions == y_test)),
         PR_AUC=float(average_precision_score(y_test, p_test)),
+        Brier_Score=float(brier_score_loss(y_test, p_test)),
+        Log_Loss=float(log_loss(y_test, np.clip(p_test, 1e-7, 1 - 1e-7))),
         TSS=float(sensitivity + specificity - 1),
         F1=float(f1_score(y_test, predictions, zero_division=0)),
         Sensitivity=float(sensitivity),

@@ -12,4 +12,5 @@ results/reproduced/
 *.log
 *.tif
 *.tiff
+data/new_zealand_case/environmental_samples.parquet
 .ipynb_checkpoints/
