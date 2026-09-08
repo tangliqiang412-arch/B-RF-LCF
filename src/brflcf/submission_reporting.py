@@ -244,7 +244,7 @@ def write_claim_evidence(output_dir: Path, robustness_runs: int) -> None:
         if robustness_runs >= 3
         else f"Not yet supported: only {robustness_runs} run(s) are available"
     )
-    text = f"""# ESWA submission experiment evidence map
+    text = f"""# B-RF-LCF experiment evidence map
 
 ## Supported by generated tables
 
@@ -258,7 +258,7 @@ def write_claim_evidence(output_dir: Path, robustness_runs: int) -> None:
 | Fusion-weight behavior is transparent | `fusion_weight_summary.csv` and `fusion_weight_distribution.csv` |
 | Failure cases are reported | `failure_cases_vs_rf.csv` |
 
-## Complete through the final interpretation stage before submission
+## Optional interpretation products
 
 - Generate final-fused permutation importance and SHAP outputs.
 - Generate response curves using the final fused predictor.

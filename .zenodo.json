@@ -1,7 +1,7 @@
 {
-  "title": "B-RF-LCF: Balanced RF-anchored L-Conformer Fusion for species distribution modeling",
+  "title": "B-RF-LCF: Balanced RF-Anchored L-Conformer Fusion for Species Distribution Modeling",
   "upload_type": "software",
-  "description": "Reproducible implementation and processed benchmark data for B-RF-LCF, including spatial cross-validation, baseline comparison, component ablation, protocol sensitivity, statistical reporting, and model interpretation workflows.",
+  "description": "Research software and reproducibility materials for B-RF-LCF, including spatial cross-validation, baseline and ensemble comparison, component ablation, probability calibration, protocol sensitivity, statistical reporting, and model interpretation workflows.",
   "creators": [
     {"name": "Zhang, Zhongrong", "affiliation": "Lanzhou Jiaotong University"},
     {"name": "Tang, Liqiang", "affiliation": "Lanzhou Jiaotong University"},

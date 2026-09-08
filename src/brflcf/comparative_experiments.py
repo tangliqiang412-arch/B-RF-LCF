@@ -1,7 +1,6 @@
-"""Comparative experiments for ECOINF-D-26-02418.
+"""Comparative modeling workflows for B-RF-LCF.
 
-This module adds two prespecified workflows without changing the archived
-v1.0.0 results:
+This module provides two complementary evaluation workflows:
 
 1. A Bio1--Bio19 main experiment with GAM and conventional three-learner
    ensembles under the original spatial outer-CV protocol.
