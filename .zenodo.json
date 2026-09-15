@@ -1,9 +1,9 @@
 {
-  "title": "B-RF-LCF: Balanced RF-Anchored L-Conformer Fusion for Species Distribution Modeling",
+  "title": "Balanced Tree–Neural Fusion for Spatially Robust Species Distribution Modeling: An Open and Reproducible Workflow for 52 New Zealand Plant Taxa",
   "upload_type": "software",
   "description": "Research software and reproducibility materials for B-RF-LCF, including spatial cross-validation, baseline and ensemble comparison, component ablation, probability calibration, protocol sensitivity, statistical reporting, and model interpretation workflows.",
   "creators": [
-    {"name": "Zhang, Zhongrong", "affiliation": "Lanzhou Jiaotong University"},
+    {"name": "Zhang, Zhongrong", "affiliation": "Lanzhou Jiaotong University", "orcid": "0000-0002-1433-6213"},
     {"name": "Tang, Liqiang", "affiliation": "Lanzhou Jiaotong University"},
     {"name": "Guo, Yanlong", "affiliation": "Institute of Tibetan Plateau Research, Chinese Academy of Sciences"},
     {"name": "Jin, Mingmiao", "affiliation": "Lanzhou Jiaotong University"},

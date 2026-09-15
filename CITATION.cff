@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or accompanying research archive, please cite this release."
-title: "B-RF-LCF: Balanced RF-Anchored L-Conformer Fusion for Species Distribution Modeling"
+title: "Balanced Tree–Neural Fusion for Spatially Robust Species Distribution Modeling: An Open and Reproducible Workflow for 52 New Zealand Plant Taxa"
 type: software
 version: 1.1.0
 date-released: 2026-09-07
